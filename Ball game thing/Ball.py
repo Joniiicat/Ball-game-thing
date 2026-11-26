@@ -1,5 +1,5 @@
 import pygame as pg
-
+#dwadwa
 
 class Ball(pg.sprite.Sprite):
     def __init__(self, x, y):
