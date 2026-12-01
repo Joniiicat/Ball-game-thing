@@ -7,7 +7,7 @@ class Maze(pg.sprite.Sprite):
 
         self.x = x
         self.y = y
-        self.cleanimage = pg.image.load("assets/mazetest.png")
+        self.cleanimage = pg.image.load("Assets/mazetest.png")
         self.image = pg.image.load("Assets/mazetest.png")
         self.mask = pg.mask.from_surface(self.image)
         self.rect = self.image.get_rect(center=(x, y))
