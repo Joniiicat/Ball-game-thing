@@ -8,6 +8,9 @@ import math
 from Maze import Maze
 from Ball import Ball
 
+pg.mixer.init()
+
+effect = pg.mixer.Sound('Assets/mazesound.wav')
 
 center_x = 1080// 2
 center_y =  920// 2
@@ -40,8 +43,10 @@ def Inputs():
     keys = pg.key.get_pressed()
     if keys[pg.K_a]:
         return -1
+        
     elif keys[pg.K_d]:
         return 1
+        
     else:
         return 0
 
@@ -51,8 +56,10 @@ def Rotate(inp, dt):
     if inp != 0:
         if RotT < 1:
             RotT += dt * RotTMultiplier
+        effect.play()
     else:
         RotT = 0
+        effect.stop()
 
     rot = Lerp(MinRot, MaxRot, RotT) * inp
     CurrRot += rot
