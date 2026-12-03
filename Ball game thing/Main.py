@@ -1,5 +1,5 @@
 import pygame as pg
-import pymunk
+import pymunk.pygame_util
 from pygame.sprite import collide_mask
 
 import Physics
@@ -27,6 +27,15 @@ Gamepieces = sprite.Group(Maze(center_x,center_y), Ball(center_x,center_y))
 RotationRate = 4.0
 Tick = 60
 
+#pymunk setup
+space = pymunk.Space()
+surface = pg.Surface((10,10))
+options = pymunk.pygame_util.DrawOptions(surface)
+space.gravity = (0, -1000)
+body = pymunk.Body()
+body.position = (0, 0) # will be positioned in the top left corner
+space.debug_draw(options)
+
 #global Vars
 #maze
 CurrRot = 0.0
@@ -38,7 +47,7 @@ IsRotating = False
 
 #ball
 ballspeedx = 0
-ballspeedy = 5
+ballspeedy = -5
 
 def Inputs():
     keys = pg.key.get_pressed()
