@@ -74,7 +74,7 @@ def Lerp(a, b, t):
 #Main Loop
 while running:
     dt = clock.tick(Tick) / 1000
-    print(dt)
+    #print(dt)
     inp = Inputs()
     maze = Gamepieces.sprites()[0]
     ball = Gamepieces.sprites()[1]
@@ -84,9 +84,9 @@ while running:
     maze.rotate(CurrRot)
 
     if maze in collisionchecker:
-        ballspeedy = 0
+        ballspeedy = ballspeedy * -.5
     else:
-        ballspeedy = 5
+        ballspeedy += 1
 
     Ball.moveball(ball, ballspeedy, ballspeedy)
 
