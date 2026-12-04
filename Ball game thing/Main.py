@@ -30,8 +30,6 @@ balls = []
 balls.append(Ball.create_ball(center_x, center_y, space))
 
 
-
-
 #initialisation
 pg.init()
 screen = pg.display.set_mode((1080, 920))
@@ -96,6 +94,8 @@ while running:
     inp = Inputs()
     space.step(dt)
     maze = Gamepieces.sprites()[0]
+    for i in maze.generateCollisionMap(surface, body):
+        space.add(i)
 
     Rotate(inp, dt)
     maze.rotate(CurrRot)

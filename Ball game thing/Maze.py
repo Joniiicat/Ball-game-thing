@@ -23,8 +23,8 @@ class Maze(pg.sprite.Sprite):
         mask = pg.mask.from_surface(surface)\
 
         def sample_func(point):
-            x = int(min(max(point.x, 0), width - 1))
-            y = int(min(max(point.y, 0), height - 1))
+            x = int(min(max(point[0], 0), width - 1))
+            y = int(min(max(point[1], 0), height - 1))
             return mask.get_at((x, y))
 
         bb = pk.BB(0,0, width-1, height-1)
