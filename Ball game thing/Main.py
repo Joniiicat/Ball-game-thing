@@ -21,8 +21,11 @@ space = pymunk.Space()
 surface = pg.Surface((10,10))
 options = pymunk.pygame_util.DrawOptions(surface)
 space.gravity = (0, 1000)
-body = pymunk.Body()
+body = pymunk.Body(mass=1, moment=10)
+shape = pymunk.Circle(body, radius=15)
+mazeBody = pymunk.Body(mass=1, moment=10)
 body.position = (0, 0) # will be positioned in the top left corner
+mazeBody.position = (0,0)
 space.debug_draw(options)
 
 
@@ -41,8 +44,6 @@ ball_surface = pg.image.load("Assets/ball.png")
 RotationRate = 4.0
 Tick = 60
 
-
-
 #global Vars
 #maze
 CurrRot = 0.0
@@ -51,10 +52,14 @@ MinRot = 0.2
 RotT = 0.0
 RotTMultiplier = 1
 IsRotating = False
+maze = Gamepieces.sprites()[0]
 
 #ball
 ballspeedx = 0
 ballspeedy = -5
+
+shapes = maze.generateCollisionMap(surface, mazeBody)
+space.add(mazeBody, *shapes)
 
 def Inputs():
     keys = pg.key.get_pressed()
@@ -94,9 +99,6 @@ while running:
     inp = Inputs()
     space.step(dt)
     maze = Gamepieces.sprites()[0]
-    for i in maze.generateCollisionMap(surface, body):
-        space.add(i)
-
     Rotate(inp, dt)
     maze.rotate(CurrRot)
 
