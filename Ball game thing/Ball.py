@@ -3,8 +3,8 @@ import pymunk
 
 ball_surface = pg.image.load("Assets/ball.png")
 
-class Ball(pg.sprite.Sprite):
-    def __init__(self, x, y, space):
+class Ball1(pg.sprite.Sprite):
+    def __init__(self, x, y, body, space):
         pg.sprite.Sprite.__init__(self)
 
 
@@ -31,3 +31,16 @@ class Ball(pg.sprite.Sprite):
         self.mask = pg.mask.from_surface(self.image)
         self.rect.x += speedx
         self.rect.y += speedy
+
+
+class Ball(pg.sprite.Sprite):
+    def __init__(self, x, y):
+        pg.sprite.Sprite.__init__(self)
+
+        self.image = pg.image.load("Assets/ball.png")
+        self.mask = pg.mask.from_surface(self.image)
+        pg.draw.circle(self.image, 'red', (10, 10), 0.0001)
+        self.rect = self.image.get_rect(center=(x, y))
+
+    def Draw(self, newX, newY):
+        self.rect.center = (round(newX), round(newY))

@@ -1,37 +1,30 @@
 import pygame as pg
 import pymunk.pygame_util
 from pygame.sprite import collide_mask
-
 import Physics
 from pygame import sprite
 import math
 
 from Maze import Maze
 from Ball import Ball
-
 pg.mixer.init()
 
 effect = pg.mixer.Sound('Assets/mazesound.wav')
 
 center_x = 1080// 2
-center_y =  920// 2
+center_y = 920// 2
 
 #pymunk setup
 space = pymunk.Space()
 surface = pg.Surface((10,10))
 options = pymunk.pygame_util.DrawOptions(surface)
-space.gravity = (0, 1000)
-body = pymunk.Body(mass=1, moment=10)
-shape = pymunk.Circle(body, radius=15)
-mazeBody = pymunk.Body(mass=1, moment=10)
-body.position = (0, 0) # will be positioned in the top left corner
+space.gravity = (0, 981)
+body = pymunk.Body(mass=1, moment=100)
+shape = pymunk.Circle(body, radius=1)
+mazeBody = pymunk.Body(mass=1, moment=100, body_type=pymunk.Body.KINEMATIC)
 mazeBody.position = (0,0)
+body.position = (0, 0) # will be positioned in the top left corner
 space.debug_draw(options)
-
-
-balls = []
-balls.append(Ball.create_ball(center_x, center_y, space))
-
 
 #initialisation
 pg.init()
@@ -39,7 +32,7 @@ screen = pg.display.set_mode((1080, 920))
 clock = pg.time.Clock()
 running = True
 Gamepieces = sprite.Group(Maze(center_x,center_y))
-ball_surface = pg.image.load("Assets/ball.png")
+ball_surface = pg.image.load("Assets/ball.png").convert_alpha()
 #Constants
 RotationRate = 4.0
 Tick = 60
@@ -58,8 +51,8 @@ maze = Gamepieces.sprites()[0]
 ballspeedx = 0
 ballspeedy = -5
 
-shapes = maze.generateCollisionMap(surface, mazeBody)
-space.add(mazeBody, *shapes)
+shapes = maze.generateCollisionMap(mazeBody, 2)
+space.add(mazeBody, *shapes, body, shape)
 
 def Inputs():
     keys = pg.key.get_pressed()
@@ -101,13 +94,15 @@ while running:
     maze = Gamepieces.sprites()[0]
     Rotate(inp, dt)
     maze.rotate(CurrRot)
+    print(body.position)
+    print(mazeBody.position)
+    pg.draw.circle(screen,center=(body.position.x, body.position.y), radius=1, color=(255, 0, 0))
 
     #Closes the pygame instance when you close the window
     for event in pg.event.get():
         if event.type == pg.QUIT:
             running = False
     screen.fill("white")
-    Ball.draw_ball(balls, screen)
     Gamepieces.draw(screen)
     pg.display.flip()
     clock.tick(Tick)

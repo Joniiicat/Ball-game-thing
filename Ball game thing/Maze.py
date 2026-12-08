@@ -1,6 +1,7 @@
 import pygame as pg
 import pymunk as pk
 import pymunk.autogeometry
+import math
 
 class Maze(pg.sprite.Sprite):
     def __init__(self, x, y):
@@ -12,15 +13,17 @@ class Maze(pg.sprite.Sprite):
         self.image = pg.image.load("Assets/mazetest.png")
         self.mask = pg.mask.from_surface(self.image)
         self.rect = self.image.get_rect(center=(x, y))
+        self.surface = self.image.convert_alpha()
 
-    def rotate(self, angle):
+    def rotate(self, angle, body):
         self.image = pg.transform.rotate(self.cleanimage, -angle)
         self.rect = self.image.get_rect(center=(self.x, self.y))
         self.mask = pg.mask.from_surface(self.image)
+        body.angle = math.radians(angle)
 
-    def generateCollisionMap(self, surface: pg.Surface, body: pk.Body, tolerance: float = 2.0):
-        width, height = surface.get_size()
-        mask = pg.mask.from_surface(surface)\
+    def generateCollisionMap(self, body: pk.Body, tolerance: float = 2.0):
+        width, height = self.surface.get_size()
+        mask = pg.mask.from_surface(self.surface)\
 
         def sample_func(point):
             x = int(min(max(point[0], 0), width - 1))
