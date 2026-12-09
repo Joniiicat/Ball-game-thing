@@ -15,11 +15,10 @@ class Maze(pg.sprite.Sprite):
         self.rect = self.image.get_rect(center=(x, y))
         self.surface = self.image.convert_alpha()
 
-    def rotate(self, angle, body):
+    def rotate(self, angVel, angle, body):
         self.image = pg.transform.rotate(self.cleanimage, -angle)
         self.rect = self.image.get_rect(center=(self.x, self.y))
-        self.mask = pg.mask.from_surface(self.image)
-        body.angle = math.radians(angle)
+        body.angular_velocity = angVel
 
     def generateCollisionMap(self, body: pk.Body, tolerance: float = 2.0):
         width, height = self.surface.get_size()
