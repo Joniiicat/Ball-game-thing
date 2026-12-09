@@ -1,6 +1,5 @@
 import pygame as pg
 import pymunk as pk
-from pygame import sprite
 import math
 from Maze import Maze
 from Ball import Ball
@@ -17,7 +16,7 @@ CenterY = 920// 2
 #pymunk init
 #space
 Space = pk.Space()
-Space.gravity = (0, 1250)
+Space.gravity = (0, 1500)
 
 #bodys
 #maze body
@@ -25,7 +24,7 @@ MBody = pk.Body(body_type=pk.Body.KINEMATIC)
 MBody.position = (CenterX, CenterY)
 
 #ball body
-BBody = pk.Body(body_type=pk.Body.DYNAMIC, mass=1, moment=1)
+BBody = pk.Body(body_type=pk.Body.DYNAMIC, mass=50, moment=1)
 BBody.position = (CenterX, CenterY)
 
 #class init
@@ -42,7 +41,7 @@ BShape = pk.Circle(BBody, radius=7)
 #add everything to the space
 Space.add(MBody, *MShape, BBody, BShape)
 
-GamePieces = sprite.Group(Maze, Ball)
+
 
 #constants
 RotationRate = 4.0
@@ -52,10 +51,10 @@ Tick = 180
 #maze
 CurrRot = 0.0
 dRot = 0.0
-MaxRot = 1.0
+MaxRot = 4.0
 MinRot = 0.2
 RotT = 0.0
-RotTMultiplier = 1.5
+RotTMultiplier = 1
 IsRotating = False
 
 
@@ -96,21 +95,18 @@ def Main(dt):
     Space.step(dt)
     inp = Inputs()
     Rotate(inp, dt)
-    Maze.rotate(math.radians(dRot)/dt, CurrRot, MBody)
-    print(MBody.angle)
-    Ball.Draw(round(BBody.position.x), round(BBody.position.y))
-    GamePieces.draw(Screen)
+    Maze.rotate(math.radians(dRot)/dt, CurrRot, MBody, Screen)
+
 
 while Running:
     dt = Clock.tick(Tick) / 1000
-
+    Screen.fill("white")
     Main(dt)
 
     for event in pg.event.get():
         if event.type == pg.QUIT:
             Running = False
-    Screen.fill("white")
-    GamePieces.draw(Screen)
+    Ball.Draw(round(BBody.position.x), round(BBody.position.y), Screen)
     pg.display.flip()
     Clock.tick(Tick)
 pg.quit()
