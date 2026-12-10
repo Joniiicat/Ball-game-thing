@@ -118,7 +118,7 @@ while Running:
     for event in pg.event.get():
         if event.type == pg.QUIT:
             Running = False
-    Ball.Draw((BBody.position.x), (BBody.position.y), Screen)
+    Ball.Draw(round(BBody.position.x), round(BBody.position.y), Screen)
     pg.display.flip()
     Clock.tick(Tick)
 pg.quit()
