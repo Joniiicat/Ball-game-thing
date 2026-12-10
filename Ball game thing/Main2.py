@@ -16,7 +16,7 @@ CenterY = 920// 2
 #pymunk init
 #space
 Space = pk.Space()
-Space.gravity = (0, 1500)
+Space.gravity = (0, 1800)
 
 #bodys
 #maze body
@@ -24,7 +24,7 @@ MBody = pk.Body(body_type=pk.Body.KINEMATIC)
 MBody.position = (CenterX, CenterY)
 
 #ball body
-BBody = pk.Body(body_type=pk.Body.DYNAMIC, mass=50, moment=1)
+BBody = pk.Body(body_type=pk.Body.DYNAMIC, mass=2, moment=1)
 BBody.position = (CenterX, CenterY)
 
 #class init
@@ -36,12 +36,10 @@ Ball = Ball(MBody.position.x, MBody.position.y)
 MShape = Maze.generateCollisionMap(MBody)
 
 #ball shape
-BShape = pk.Circle(BBody, radius=7)
+BShape = pk.Circle(BBody, radius=10)
 
 #add everything to the space
 Space.add(MBody, *MShape, BBody, BShape)
-
-
 
 #constants
 RotationRate = 4.0
@@ -51,12 +49,13 @@ Tick = 180
 #maze
 CurrRot = 0.0
 dRot = 0.0
-MaxRot = 4.0
+MaxRot = 1.5
 MinRot = 0.2
 RotT = 0.0
 RotTMultiplier = 1
-IsRotating = False
 
+IsRotating = False
+StopVelocity = False
 
 def Inputs():
     keys = pg.key.get_pressed()
@@ -70,13 +69,16 @@ def Inputs():
         return 0
 
 def Rotate(inp, dt):
-    global CurrRot, RotT, dRot
+    global CurrRot, RotT, dRot, IsRotating, StopVelocity
 
     if inp != 0:
         if RotT < 1:
             RotT += dt * RotTMultiplier
+            IsRotating = True
+            StopVelocity = False
         #effect.play()
     else:
+        IsRotating = False
         RotT = 0
         #effect.stop()
 
@@ -87,16 +89,26 @@ def Rotate(inp, dt):
     if math.fabs(CurrRot) > 360:
         CurrRot = 0
 
-
 def Lerp(a, b, t):
     return a + t * (b - a)
 
+def StopVel():
+    BBody.velocity = (0, 0)
+    BBody.angular_velocity = 0
+
 def Main(dt):
+    global IsRotating, StopVelocity
+
     Space.step(dt)
     inp = Inputs()
     Rotate(inp, dt)
     Maze.rotate(math.radians(dRot)/dt, CurrRot, MBody, Screen)
 
+    if IsRotating == False and StopVelocity == False:
+        StopVel()
+        StopVelocity = True
+
+    print(StopVelocity)
 
 while Running:
     dt = Clock.tick(Tick) / 1000
@@ -106,7 +118,7 @@ while Running:
     for event in pg.event.get():
         if event.type == pg.QUIT:
             Running = False
-    Ball.Draw(round(BBody.position.x), round(BBody.position.y), Screen)
+    Ball.Draw((BBody.position.x), (BBody.position.y), Screen)
     pg.display.flip()
     Clock.tick(Tick)
 pg.quit()
