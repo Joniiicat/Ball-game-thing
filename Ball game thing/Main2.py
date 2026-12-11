@@ -13,6 +13,7 @@ pg.joystick.init()
 Effect = pg.mixer.Sound('Assets/mazesound2.wav')
 Joysticks = {}
 Screen = pg.display.set_mode((1080, 920))
+pg.mixer.music.load("Assets/reggaeball.wav")
 Clock = pg.time.Clock()
 Running = True
 for i in range(pg.joystick.get_count()): #counts through connected controllers (obviously only one is involved in this game)
@@ -22,6 +23,8 @@ for i in range(pg.joystick.get_count()): #counts through connected controllers (
 CenterX = 1080// 2
 CenterY = 920// 2
 
+pg.mixer.music.set_volume(0.5)
+pg.mixer.music.play(-1)
 #pymunk init
 #space
 Space = pk.Space()
@@ -49,7 +52,7 @@ for shape in MShape:           #adds friction and elasticity to the ball, feel f
     shape.friction = 0.8
 #ball shape
 BShape = pk.Circle(BBody, radius=10)
-BShape.elasticity = 0.0
+BShape.elasticity = 5.0
 BShape.friction = 0.8
 
 #add everything to the space
