@@ -5,8 +5,12 @@ from Maze import Maze
 from Ball import Ball
 
 #pygame init
+
 pg.init()
+pg.mixer.init()
+
 pg.joystick.init()
+Effect = pg.mixer.Sound('Assets/mazesound2.wav')
 Joysticks = {}
 Screen = pg.display.set_mode((1080, 920))
 Clock = pg.time.Clock()
@@ -97,15 +101,17 @@ def Rotate(inp, dt):
     if inp != 0:
         if RotT < 1:
             RotT += dt * RotTMultiplier
-            IsRotating = True
+            #IsRotating = True
             StopVelocity = False
         rot = Lerp(MinRot, MaxRot, RotT) * inp * (dt * 60)
-        #effect.play()
+        if not IsRotating:
+            Effect.play(fade_ms = 300) #uses fade_ms to fade to soften the fade in of sound
+            IsRotating = True
     else:
         IsRotating = False
         RotT = 0
         rot = dRot * 0.85
-        #effect.stop()
+        Effect.fadeout(300) #Effect.fadeout fades the sound back out in ms
 
     #rot = Lerp(MinRot, MaxRot, RotT) * inp
     CurrRot += rot
