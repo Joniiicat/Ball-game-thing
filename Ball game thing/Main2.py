@@ -6,10 +6,15 @@ from Ball import Ball
 
 #pygame init
 pg.init()
+pg.joystick.init()
+Joysticks = {}
 Screen = pg.display.set_mode((1080, 920))
 Clock = pg.time.Clock()
 Running = True
-
+for i in range(pg.joystick.get_count()): #counts through connected controllers (obviously only one is involved in this game)
+    joy = pg.joystick.Joystick(i)
+    Joysticks[joy.get_instance_id()] = joy
+    print(f"Controller Detected: {joy.get_name()}")
 CenterX = 1080// 2
 CenterY = 920// 2
 
@@ -35,7 +40,7 @@ Ball = Ball(MBody.position.x, MBody.position.y)
 #shapes
 #maze shape
 MShape = Maze.generateCollisionMap(MBody)
-for shape in MShape:           # CHANGED: Prevent wall bounce and add surface grip
+for shape in MShape:           #adds friction and elasticity to the ball, feel free to mess with these vals
     shape.elasticity = 0.0
     shape.friction = 0.8
 #ball shape
@@ -49,6 +54,7 @@ Space.add(MBody, *MShape, BBody, BShape)
 #constants
 RotationRate = 4.0
 Tick = 180
+Deadzone = 0.2 #neutralizes potential stick drift
 
 #global Vars
 #maze
@@ -69,6 +75,18 @@ def Inputs():
 
     elif keys[pg.K_d]:
         return 1
+    for joy in Joysticks.values(): #gets inputs from horizontal joystick axis, and L/R dpad buttons
+
+        if joy.get_numaxes() > 0:
+            axis_x = joy.get_axis(0)
+            if abs(axis_x) > Deadzone:
+                return axis_x
+
+
+        if joy.get_numhats() > 0:
+            hat_x, _ = joy.get_hat(0)
+            if hat_x != 0:
+                return hat_x
 
     else:
         return 0
@@ -113,7 +131,7 @@ def Main(dt):
     Space.step(safe_dt)
 
     if inp == 0 and BBody.velocity.y < 0:
-        BBody.velocity = (BBody.velocity.x * 0.9, BBody.velocity.y * 0.5)
+        BBody.velocity = (BBody.velocity.x * 0.9 , BBody.velocity.y * 0.5)
     #if IsRotating == False and StopVelocity == False:
         #StopVel()
         #StopVelocity = True
