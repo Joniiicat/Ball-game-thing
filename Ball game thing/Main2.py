@@ -23,7 +23,7 @@ for i in range(pg.joystick.get_count()): #counts through connected controllers (
 CenterX = 1080// 2
 CenterY = 920// 2
 
-pg.mixer.music.set_volume(0.5)
+pg.mixer.music.set_volume(0.25)
 pg.mixer.music.play(-1)
 #pymunk init
 #space
@@ -82,6 +82,10 @@ def Inputs():
 
     elif keys[pg.K_d]:
         return 1
+
+    if keys[pg.K_l]:
+        BBody.position = (CenterX, CenterY)
+
     for joy in Joysticks.values(): #gets inputs from horizontal joystick axis, and L/R dpad buttons
 
         if joy.get_numaxes() > 0:
